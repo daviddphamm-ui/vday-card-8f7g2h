@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Valentine’s Day 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Comic Sans MS', cursive;
+  background: #ffb6c1;
+  color: white;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.page {
+  display: none;
+  padding: 40px 20px;
+  min-height: 100vh;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.page.active {
+  display: block;
+  opacity: 1;
+}
+
+.card {
+  background: rgba(255,255,255,0.25);
+  border-radius: 25px;
+  padding: 25px;
+  max-width: 420px;
+  margin: auto;
+}
+
+button {
+  background: #ff4d6d;
+  border: none;
+  padding: 15px 30px;
+  color: white;
+  font-size: 18px;
+  border-radius: 30px;
+  cursor: pointer;
+  margin: 10px;
+}
+
+button:hover {
+  background: #ff1e4d;
+}
+
+img {
+  width: 100%;
+  border-radius: 20px;
+  margin-top: 15px;
+}
+
+.heart {
+  position: fixed;
+  bottom: -10px;
+  font-size: 24px;
+  animation: floatUp 6s linear forwards;
+  opacity: 0.8;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+}
+
+.back-btn {
+  background: rgba(255,255,255,0.3);
+  font-size: 14px;
+  padding: 8px 16px;
+  border-radius: 20px;
+  position: absolute;
+  top: 15px;
+  left: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="heartCounter" onclick="secretTap()" style="
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  background: rgba(255,255,255,0.3);
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-size: 14px;
+  cursor: pointer;
+">
+  💗 x <span id="count">0</span>
+</div>
+
+<!-- MUSIC -->
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="kissSound">
+  <source src="kiss.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+  <h1>💘 Happy Valentine’s Day 💘</h1>
+  <h2>My Love</h2>
+  <button onclick="startMusic(); nextPage(2)">click me 💌</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+  <div class="card">
+    <h2>Things I Love About You</h2>
+    <p>1. Your smile</p>
+    <p>2. Your laugh</p>
+    <p>3. YOU 💖</p>
+
+    <img src="image.jpg">
+
+    <p>tap the heart 💗</p>
+    <button onclick="startMusic(); heartBurst()">💗</button>
+    <button class="back-btn" onclick="goBack()">← back</button>
+
+    <br><br>
+    <button onclick="nextPage(3)">click me 💞</button>
+  </div>
+</div>
+
+<div class="page" id="page3">
+  <button class="back-btn" onclick="goBack()">← back</button>
+  <div class="card">
+    <h2>Little things I love about you 💕</h2>
+    <p>• the way you laugh</p>
+    <p>• your random comments</p>
+    <p>• how you make everything feel better</p>
+    <button onclick="startMusic(); nextPage(4)">next 💗</button>
+  </div>
+</div>
+
+<div class="page" id="page4">
+  <button class="back-btn" onclick="goBack()">← back</button>
+  <div class="card">
+    <h2>Just so you know 😌</h2>
+    <p>
+      You’re stuck with me.<br>
+      No refunds.<br>
+      No returns.<br>
+      No exchanges.
+    </p>
+    <button onclick="startMusic(); nextPage(5)">okay fine 💘</button>
+  </div>
+</div>
+
+<div class="page" id="page5">
+  <button class="back-btn" onclick="goBack()">← back</button>
+  <div class="card">
+    <h2>My favorite place 💖</h2>
+    <p>is wherever I’m with you.</p>
+    <button onclick="startMusic(); nextPage(6)">continue 💌</button>
+  </div>
+</div>
+
+<!-- PAGE 6 -->
+<div class="page" id="page6">
+  <button class="back-btn" onclick="goBack()">← back</button>
+  <div class="card">
+    <h2>To my love 💖</h2>
+    <p id="typedText"></p>
+    <button onclick="nextPage(7)">click me 💘</button>
+  </div>
+</div>
+
+<!-- PAGE 7 -->
+<div class="page" id="page7">
+  <button class="back-btn" onclick="goBack()">← back</button>
+  <div class="card">
+    <h1>Will you be my Valentine? 💌</h1>
+
+    <button id="runaway" onclick="runAway()">Yes 💖</button>
+    <br>
+    <button onclick="startMusic(); nextPage(8)">Obviously yes 😌</button>
+  </div>
+</div>
+
+<!-- PAGE 8 -->
+<div class="page" id="page8">
+  <button class="back-btn" onclick="goBack()">← back</button>
+  <div class="card">
+    <h1>Congrats 🎉</h1>
+    <p>you’re officially stuck with me 💖😌</p>
+  </div>
+</div>
+
+<!-- SECRET MESSAGE -->
+<div id="secretMessage" style="
+  display:none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #ff4d6d;
+  padding: 25px;
+  border-radius: 25px;
+  max-width: 300px;
+  z-index: 999;
+">
+  <h2>👀 found it</h2>
+  <p>
+    if you’re reading this,<br>
+    you’re my favorite person ever.<br>
+    don’t tell anyone 🤍
+  </p>
+  <button onclick="closeSecret()">okay 😌</button>
+</div>
+
+<script>
+/* ---------------- PAGE NAV ---------------- */
+let pageHistory = [];
+
+function nextPage(num) {
+  const current = document.querySelector('.page.active');
+  if (current) pageHistory.push(current.id);
+
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const next = document.getElementById('page' + num);
+  next.classList.add('active');
+
+  // start typing when page 6 opens
+  if (num === 6) startTyping();
+}
+
+function goBack() {
+  if (pageHistory.length > 0) {
+    const prev = pageHistory.pop();
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(prev).classList.add('active');
+  }
+}
+
+/* ---------------- MUSIC ---------------- */
+let musicStarted = false;
+function startMusic() {
+  if (!musicStarted) {
+    document.getElementById("bgMusic").play();
+    musicStarted = true;
+  }
+}
+
+/* ---------------- FLOATING HEARTS ---------------- */
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💗";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 20 + 20 + "px";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}, 700);
+
+/* ---------------- HEART BURST ---------------- */
+let heartCount = 0;
+function heartBurst() {
+  startMusic();
+  document.getElementById("kissSound").play();
+
+  heartCount++;
+  document.getElementById("count").innerText = heartCount;
+
+  for (let i = 0; i < 20; i++) {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 3000);
+  }
+}
+
+/* ---------------- RUNAWAY BUTTON ---------------- */
+function runAway() {
+  const btn = document.getElementById("runaway");
+  btn.style.position = "absolute";
+  btn.style.left = Math.random() * 70 + "vw";
+  btn.style.top = Math.random() * 70 + "vh";
+}
+
+/* ---------------- SECRET TAP ---------------- */
+let secretCount = 0;
+function secretTap() {
+  secretCount++;
+  if (secretCount === 7) {
+    document.getElementById("secretMessage").style.display = "block";
+    document.getElementById("kissSound").play();
+  }
+}
+function closeSecret() {
+  document.getElementById("secretMessage").style.display = "none";
+}
+
+/* ---------------- TYPING EFFECT ---------------- */
+const text = `Somehow you make everything better without even trying. The way you laugh, the way you smile, the way you are, it all sticks with me more than you probably realize.
+
+I still can’t believe I get to call you mine. You’re beautiful in ways that have nothing to do with looks, and in ways that absolutely do. Every now and then I catch myself thinking, wow… that’s really my girl.
+
+Being with you feels right. I love you in the loud moments, the quiet ones, the silly ones, and all the in-between moments that don’t seem important until I’m in them with you.
+
+It’s always you. It’s always us.
+
+I love you forever 💖`;
+
+let i = 0;
+function startTyping() {
+  i = 0;
+  document.getElementById("typedText").innerHTML = "";
+  typeText();
+}
+function typeText() {
+  if (i < text.length) {
+    document.getElementById("typedText").innerHTML +=
+      text.charAt(i) === "\n" ? "<br>" : text.charAt(i);
+    i++;
+    setTimeout(typeText, 35);
+  }
+}
+</script>
+
+</body>
+</html>
